@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crafted By Heer &amp; DIY Crafts</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-wrap">
+        <div class="brand-badge" aria-hidden="true">
+          <img
+            src="Crafted By Heer Logo (Transperant).png"
+            alt="Crafty Heer logo"
+            class="brand-logo-img"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+          />
+          <span class="brand-emoji-fallback" style="display:none;">🌸</span>
+        </div>
+        <div>
+          <h1>Crafted By Heer</h1>
+          <p class="tagline">Unique DIY Creations, Festive Decoration &amp; Customise Designed By Crafted Heer</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="cart-toggle-btn" class="cart-btn" type="button" aria-expanded="false" aria-controls="cart-drawer">
+          Bag (<span id="cart-count">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="order-status-banner" class="order-status-banner" role="status" aria-live="polite" hidden>
+    <div class="container order-status-inner">
+      <span id="order-status-text"></span>
+      <button id="dismiss-order-status-btn" class="icon-btn" type="button" aria-label="Dismiss notification">&times;</button>
+    </div>
+  </div>
+
+  <section class="hero-banner">
+    <div class="container">
+      <div class="hero-copy">
+        <span class="pill-tag">Handmade Craft Items</span>
+        <h2>Thoughtful Proportions, Honest Materials, And Hand-Finished Details Designed To Elevate Simple &amp; Celebratory Tables Alike</h2>
+      </div>
+    </div>
+  </section>
+
+  <main class="container main-content">
+    <section aria-label="Handmade crafts">
+      <div id="product-grid" class="product-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <strong>Crafted By Heer</strong>
+      <span>Handmade Bangles, Bracelets, Necklaces, Hand Ornaments &amp; DIY Decor</span>
+    </div>
+  </footer>
+
+  <!-- Full-Screen Product Detail View -->
+  <div id="product-detail-modal" class="detail-overlay" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden>
+    <div class="detail-topbar">
+      <div class="container detail-topbar-inner">
+        <button id="detail-back-btn" class="outline-btn" type="button">&larr; Back to Crafts</button>
+        <button id="detail-close-btn" class="icon-btn" type="button" aria-label="Close product view">&times;</button>
+      </div>
+    </div>
+
+    <div class="container detail-breadcrumb">
+      <span>Crafted By Heer</span> &rsaquo; <span id="detail-breadcrumb-cat"></span> &rsaquo; <strong id="detail-breadcrumb-title"></strong>
+    </div>
+
+    <div class="container detail-layout">
+      <!-- Left: Thumbnail Strip + Large Main Image -->
+      <div class="detail-gallery-wrap">
+        <div id="detail-thumbs" class="detail-thumbs" aria-label="Product images"></div>
+        <div class="detail-main-img-box">
+          <img id="detail-image" class="detail-image" src="" alt="" referrerpolicy="no-referrer" />
+        </div>
+      </div>
+
+      <!-- Center: Details & Highlights -->
+      <div class="detail-info">
+        <h2 id="detail-title" class="detail-title"></h2>
+        <div class="detail-meta-row">
+          <span id="detail-badge" class="detail-badge">Handmade</span>
+        </div>
+
+        <hr class="detail-divider" />
+
+        <div class="detail-price-block">
+          <div class="detail-price-line">
+            <span id="detail-price" class="detail-price"></span>
+            <span id="detail-mrp" class="detail-mrp" hidden></span>
+          </div>
+          <span class="detail-tax-note">Inclusive of all materials &middot; Made to order</span>
+        </div>
+
+        <p id="detail-desc" class="detail-desc"></p>
+
+        <div id="detail-swatches" class="detail-swatches" hidden></div>
+
+        <div class="detail-perks">
+          <div class="perk-item">🎨 Handcrafted</div>
+          <div class="perk-item">🎁 Gift Ready</div>
+          <div class="perk-item">📍 Made in India</div>
+          <div class="perk-item">✨ Customisable</div>
+        </div>
+      </div>
+
+      <!-- Right: Buy Box -->
+      <aside class="detail-buy-box" aria-label="Purchase options">
+        <div id="detail-box-price" class="detail-box-price"></div>
+        <p class="detail-delivery-note">Prepared to order &middot; Dispatched from Gujarat</p>
+        <p class="detail-stock">In stock &middot; Made fresh in small batches</p>
+
+        <label class="detail-qty-row" for="detail-qty">
+          <span>Quantity</span>
+          <select id="detail-qty" class="qty-select">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="10">10</option>
+          </select>
+        </label>
+
+        <button id="detail-add-btn" class="detail-btn detail-add-btn" type="button">Add to Cart</button>
+        <button id="detail-buy-btn" class="detail-btn detail-buy-btn" type="button">Buy Now</button>
+
+        <div class="detail-seller-info">
+          <div><span>Maker</span><strong>Crafted By Heer</strong></div>
+          <div><span>Order Type</span><strong>Handmade / Custom</strong></div>
+          <div><span>Gift Option</span><strong>Available on request</strong></div>
+        </div>
+        <p id="detail-buy-feedback" class="custom-feedback" aria-live="polite"></p>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Shopping Bag Drawer -->
+  <aside id="cart-drawer" class="cart-drawer" aria-label="Shopping bag" hidden>
+    <div class="cart-header">
+      <h2>Your Craft Bag</h2>
+      <button id="close-cart-btn" class="icon-btn" type="button" aria-label="Close bag">&times;</button>
+    </div>
+    <ul id="cart-items" class="cart-items"></ul>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Subtotal</span>
+        <strong id="cart-total">₹0</strong>
+      </div>
+      <button id="checkout-btn" class="primary-btn" type="button">Order</button>
+      <p id="cart-feedback" class="custom-feedback" aria-live="polite"></p>
+    </div>
+  </aside>
+
+  <!-- Direct Buy Now Modal (Email + Mobile Number + Address) -->
+  <div id="quick-buy-modal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="quick-buy-title">
+      <div class="cart-header">
+        <h2 id="quick-buy-title">Buy Now</h2>
+      </div>
+      <p id="quick-buy-summary" class="modal-note"></p>
+      <form id="quick-buy-form" class="custom-form">
+        <label>
+          <span>Email</span>
+          <input id="quick-buy-email" type="email" placeholder="name@example.com" required />
+        </label>
+        <label>
+          <span>Mobile number</span>
+          <input id="quick-buy-phone" type="tel" placeholder="+91 98765 43210" required />
+        </label>
+        <label>
+          <span>Delivery address</span>
+          <textarea id="quick-buy-address" rows="3" placeholder="House/flat, street, city, PIN code" required></textarea>
+        </label>
+        <button type="submit" class="primary-btn auth-yellow-btn">Submit Order</button>
+      </form>
+      <p id="quick-buy-feedback" class="custom-feedback" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- Secure Checkout Modal (Address + Payment + Order Summary) -->
+  <div id="checkout-modal" class="detail-overlay checkout-overlay" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title" hidden>
+    <div class="detail-topbar">
+      <div class="container detail-topbar-inner">
+        <button id="checkout-back-btn" class="outline-btn" type="button">&larr; Back to Bag</button>
+        <strong id="checkout-modal-title">Secure checkout</strong>
+        <button id="close-checkout-btn" class="icon-btn" type="button" aria-label="Close checkout">&times;</button>
+      </div>
+    </div>
+
+    <div class="container checkout-layout">
+      <div class="checkout-steps">
+        <!-- Step 1: Delivery Address -->
+        <section class="checkout-card">
+          <div class="checkout-card-header">
+            <h3>1. Delivery address</h3>
+            <button id="toggle-address-edit-btn" type="button" class="link-btn">Change</button>
+          </div>
+          <div id="address-summary" class="checkout-summary">
+            <strong id="addr-name-view">Patel Meet</strong>
+            <p id="addr-lines-view">Navsari, Gujarat, 396445, India</p>
+            <p id="addr-phone-view" class="modal-note"></p>
+          </div>
+          <form id="address-form" class="custom-form" hidden>
+            <label>
+              <span>Recipient Name</span>
+              <input id="addr-name" type="text" required />
+            </label>
+            <label>
+              <span>Street / Landmark</span>
+              <input id="addr-line" type="text" required />
+            </label>
+            <div class="two-col-grid">
+              <label>
+                <span>City</span>
+                <input id="addr-city" type="text" required />
+              </label>
+              <label>
+                <span>PIN Code</span>
+                <input id="addr-pin" type="text" inputmode="numeric" maxlength="6" required />
+              </label>
+            </div>
+            <label>
+              <span>Phone</span>
+              <input id="addr-phone" type="text" required />
+            </label>
+            <button type="submit" class="outline-btn">Save address</button>
+          </form>
+        </section>
+
+        <!-- Step 2: Payment Method -->
+        <section class="checkout-card">
+          <h3>2. Payment method</h3>
+          <div class="payment-options" role="radiogroup" aria-label="Payment method">
+            <label class="payment-option">
+              <input type="radio" name="payment-method" value="UPI" checked />
+              <div>
+                <strong>UPI / Scan &amp; Pay</strong>
+                <span class="modal-note">GPay, PhonePe, Paytm or BHIM</span>
+              </div>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment-method" value="Card" />
+              <div>
+                <strong>Credit or debit card</strong>
+                <span class="modal-note">Visa, Mastercard, RuPay</span>
+              </div>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment-method" value="Net Banking" />
+              <div>
+                <strong>Net Banking</strong>
+                <span class="modal-note">Major Indian banks</span>
+              </div>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment-method" value="COD" />
+              <div>
+                <strong>Cash on Delivery</strong>
+                <span class="modal-note">Pay when your handmade craft arrives</span>
+              </div>
+            </label>
+          </div>
+
+          <div id="payment-card-fields" class="payment-extra" hidden>
+            <label>
+              <span>Card Number</span>
+              <input id="card-number" type="text" inputmode="numeric" placeholder="XXXX XXXX XXXX 1234" />
+            </label>
+          </div>
+          <div id="payment-upi-fields" class="payment-extra">
+            <label>
+              <span>UPI ID (optional)</span>
+              <input id="upi-id" type="text" placeholder="name@upi" />
+            </label>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right: Order Summary -->
+      <aside class="detail-buy-box checkout-summary-box">
+        <button id="place-order-btn" class="detail-btn auth-yellow-btn" type="button">Place your order</button>
+        <p class="detail-delivery-note">By placing your order, you agree to Crafted By Heer's small-batch order terms.</p>
+        <hr class="detail-divider" />
+        <h3>Order Summary</h3>
+        <ul id="checkout-items-list" class="checkout-items-list"></ul>
+        <div class="detail-seller-info">
+          <div><span>Items</span><strong id="checkout-subtotal">₹0</strong></div>
+          <div><span>Packing &amp; Dispatch</span><strong id="checkout-shipping">₹60</strong></div>
+          <div class="checkout-total-row"><span>Order Total</span><strong id="checkout-total">₹0</strong></div>
+        </div>
+        <p id="checkout-feedback" class="custom-feedback" aria-live="polite"></p>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>
