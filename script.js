@@ -85,8 +85,8 @@ const CRAFTS = [
 
 const OWNER_ORDERS_KEY = "cbh_orders";
 const OWNER_CHANNEL_NAME = "cbh_orders_channel";
-const APPS_SCRIPT_DEPLOYMENT_ID = "AKfycbzwO3ei52fcYs2N5cEQW5xTdkHVzJLfCrfc8XKHDSJAK64trcK6uYVVQZFEuJfUvkEUJA";
-const OWNER_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzwO3ei52fcYs2N5cEQW5xTdkHVzJLfCrfc8XKHDSJAK64trcK6uYVVQZFEuJfUvkEUJA/exec";
+const APPS_SCRIPT_DEPLOYMENT_ID = "AKfycbzrPLgbC1U29dk82i0_9psOQixuyydTd01lfSKKoPSltV1ZB61OlGA43FX1FFHPK4-eHQ";
+const OWNER_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzrPLgbC1U29dk82i0_9psOQixuyydTd01lfSKKoPSltV1ZB61OlGA43FX1FFHPK4-eHQ/exec";
 
 let cart = [];
 let pendingBuyNow = null;
