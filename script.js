@@ -85,6 +85,8 @@ const CRAFTS = [
 
 const OWNER_ORDERS_KEY = "cbh_orders";
 const OWNER_CHANNEL_NAME = "cbh_orders_channel";
+const APPS_SCRIPT_DEPLOYMENT_ID = "AKfycbzwO3ei52fcYs2N5cEQW5xTdkHVzJLfCrfc8XKHDSJAK64trcK6uYVVQZFEuJfUvkEUJA";
+const OWNER_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzwO3ei52fcYs2N5cEQW5xTdkHVzJLfCrfc8XKHDSJAK64trcK6uYVVQZFEuJfUvkEUJA/exec";
 
 let cart = [];
 let pendingBuyNow = null;
@@ -169,6 +171,22 @@ function formatMoney(amount) {
   return `₹${amount.toLocaleString("en-IN")}`;
 }
 
+function notifyOwnerWebhook(order) {
+  if (!OWNER_WEBHOOK_URL) return;
+  fetch(OWNER_WEBHOOK_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({
+      ...order,
+      deploymentId: APPS_SCRIPT_DEPLOYMENT_ID
+    }),
+    keepalive: true
+  }).catch(() => {
+    // ignore network errors so checkout UX is unaffected
+  });
+}
+
 function saveOrderForOwner(order) {
   let orders = [];
   try {
@@ -179,11 +197,14 @@ function saveOrderForOwner(order) {
   }
   orders.unshift(order);
   localStorage.setItem(OWNER_ORDERS_KEY, JSON.stringify(orders));
+
   if ("BroadcastChannel" in window) {
     const ch = new BroadcastChannel(OWNER_CHANNEL_NAME);
     ch.postMessage({ type: "order_added" });
     ch.close();
   }
+
+  notifyOwnerWebhook(order);
 }
 
 function anyOverlayOpen() {
